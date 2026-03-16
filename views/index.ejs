@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .header{
+      background-color: blue;
+      
+      width: max-content;
+      padding: 30px;
+    }
+    body{
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>TO DO LIST</h1>
+      <form action="/submit" method="get">
+        <label for="">name</label><br>
+        <input type="text" name="name">
+        <input type="submit" value="submit">
+      </form>
+    </div>
+    <ul>
+   
+    
+   <% for(let i=0;i<v.length;i++){%>
+      <div>
+        <li>
+          <% if(b!=i){%>
+          <%= v[i] %>
+          <%}
+          else{%>
+          <form action="/change">
+
+            <input type="text" name="name">
+            <input type="submit" value="change">
+          </form>
+          
+          
+          <%}%>
+        </li>
+    
+      
+        <a id="deleteLink" href="/delete?id=<%= i %>">delete</a>
+
+        <a href="/edit?id=<%= i %>">edit
+        </a>
+        
+      </div>
+      
+    <%} %></ul>
+  </div>
+</body>
+</html>
